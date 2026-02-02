@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adlin 💕 Valentine?</title>
+
+<style>
+:root {
+    --bg-light: #fff1f4;
+    --card-light: #ffffff;
+    --text-light: #222;
+    --accent: #ff3b6f;
+
+    --bg-dark: #0f0f14;
+    --card-dark: #1b1b22;
+    --text-dark: #f5f5f7;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg-light);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+.container {
+    height: 100%;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card {
+    background: var(--card-light);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    text-align: center;
+    transition: background 0.4s ease;
+}
+
+body.dark .card {
+    background: var(--card-dark);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 26px;
+}
+
+.poem {
+    margin: 18px 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.big-question {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.buttons {
+    margin-top: 24px;
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    flex: 1;
+    padding: 14px 0;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#yes {
+    background: var(--accent);
+    color: white;
+}
+
+#no {
+    background: #e6e6e6;
+    color: #444;
+}
+
+body.dark #no {
+    background: #2a2a33;
+    color: #ddd;
+}
+
+.footer {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.success {
+    display: none;
+    text-align: center;
+}
+
+.success h2 {
+    color: var(--accent);
+}
+
+.badge {
+    background: #ffe3ea;
+    color: #222;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 12px;
+    margin: 6px;
+    font-size: 14px;
+}
+
+body.dark .badge {
+    background: #2a2a33;
+    color: #f5f5f7;
+}
+
+/* Candle Toggle */
+.toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.candle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff3c4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,200,80,0.7);
+    transition: all 0.4s ease;
+}
+
+body.dark .candle {
+    background: #2a2a33;
+    box-shadow: 0 0 18px rgba(255,140,0,0.8);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="toggle">
+        <div class="candle" id="toggle">🕯️</div>
+    </div>
+
+    <div class="card" id="card">
+        <h1>Adlin Jospin Jospeh 💕</h1>
+
+        <div class="poem">
+        </div>
+
+        <div class="big-question">
+            Will you be my Valentine?
+        </div>
+
+        <div class="buttons">
+            <button id="yes">Yes 💖</button>
+            <button id="no">No 🙈</button>
+        </div>
+    </div>
+
+    <div class="card success" id="success">
+        <h2>She said YES 😍</h2>
+        <p>
+            Candle lit 🕯️<br>
+            Heart stolen ❤️<br>
+            Valentine secured 😌
+        </p>
+        <div class="badge">🍽️ Dinner Date</div>
+        <div class="badge">🍰 Dessert</div>
+        <div class="badge">🤗 Unlimited Hugs</div>
+        <div class="badge">💍 Forever Us</div>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for you
+    </div>
+
+</div>
+
+<script>
+const toggle = document.getElementById("toggle");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const success = document.getElementById("success");
+
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+});
+
+const noResponses = [
+    "Are you sure? 🤔",
+    "That doesn't feel right 😅",
+    "Try again ❤️",
+    "Nice joke 😂",
+    "This option is unavailable 🚫"
+];
+
+let taps = 0;
+
+noBtn.addEventListener("click", () => {
+    noBtn.innerText = noResponses[taps % noResponses.length];
+    taps++;
+
+    // subtle button swap
+    if (taps % 2 === 0) {
+        noBtn.style.order = 1;
+        yesBtn.style.order = 2;
+    } else {
+        noBtn.style.order = 2;
+        yesBtn.style.order = 1;
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    success.style.display = "block";
+});
+</script>
+
+</body>
+</html>
